@@ -22,6 +22,7 @@ export type Database = {
           updated_at: string | null
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -44,6 +45,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -58,7 +60,7 @@ export type Database = {
       }
       api_cache: {
         Row: {
-          cache_data: Json
+          cache_data: NonNullable<Json>
           cache_key: string
           created_at: string | null
           expires_at: string
@@ -66,8 +68,9 @@ export type Database = {
           id: string
           last_accessed_at: string | null
         }
+        ComputedFields: never
         Insert: {
-          cache_data: Json
+          cache_data: NonNullable<Json>
           cache_key: string
           created_at?: string | null
           expires_at: string
@@ -76,7 +79,7 @@ export type Database = {
           last_accessed_at?: string | null
         }
         Update: {
-          cache_data?: Json
+          cache_data?: NonNullable<Json>
           cache_key?: string
           created_at?: string | null
           expires_at?: string
@@ -101,6 +104,7 @@ export type Database = {
           tier_max_amount: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_trade_amount: number
           completed_at?: string | null
@@ -148,6 +152,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           api_key: string
           api_secret: string
@@ -192,6 +197,7 @@ export type Database = {
           previous_config: Json | null
           timestamp: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id: string
@@ -228,6 +234,7 @@ export type Database = {
           id: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -271,6 +278,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entry_price: number
@@ -318,6 +326,7 @@ export type Database = {
           user_id: string
           was_successful: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -344,6 +353,7 @@ export type Database = {
           model_name: string
           model_version: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -369,6 +379,7 @@ export type Database = {
           predicted_success_probability: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -399,17 +410,18 @@ export type Database = {
         Row: {
           body: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           error_message: string | null
           id: string
           status: string
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           error_message?: string | null
           id?: string
           status?: string
@@ -419,7 +431,7 @@ export type Database = {
         Update: {
           body?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           error_message?: string | null
           id?: string
           status?: string
@@ -446,6 +458,7 @@ export type Database = {
           strategy: string
           volume_estimate: number
         }
+        ComputedFields: never
         Insert: {
           detected_at?: string
           estimated_slippage?: number
@@ -505,6 +518,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           allowed_exchanges?: string[] | null
           allowed_strategies?: string[] | null
@@ -567,6 +581,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           created_at?: string | null
@@ -607,6 +622,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           display_name?: string | null
@@ -633,6 +649,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_label?: string | null
@@ -660,6 +677,7 @@ export type Database = {
           metric_name: string | null
           metric_value: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -683,6 +701,7 @@ export type Database = {
           message: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           details?: Json | null
@@ -704,7 +723,7 @@ export type Database = {
       scheduler_runs: {
         Row: {
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           duration_ms: number | null
           failures: number
           finished_at: string | null
@@ -716,9 +735,10 @@ export type Database = {
           triggered_by: string | null
           users_processed: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           duration_ms?: number | null
           failures?: number
           finished_at?: string | null
@@ -732,7 +752,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           duration_ms?: number | null
           failures?: number
           finished_at?: string | null
@@ -756,6 +776,7 @@ export type Database = {
           name: string
           price: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           created_at?: string | null
@@ -797,6 +818,7 @@ export type Database = {
           total_steps: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_profit?: number | null
           base_symbol: string
@@ -849,6 +871,7 @@ export type Database = {
           trade_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_step?: number
@@ -891,6 +914,7 @@ export type Database = {
           usdt_address: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           confirmed_at?: string | null
@@ -950,6 +974,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           arbitrage_types?: string[] | null
           auto_paper_trade?: boolean
@@ -1007,6 +1032,7 @@ export type Database = {
           transaction_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           end_date: string
@@ -1060,6 +1086,7 @@ export type Database = {
           user_id: string | null
           user_trade_amount: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       user_trade_statistics: {
@@ -1072,12 +1099,13 @@ export type Database = {
           total_trades: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
     Functions: {
       admin_run_auto_trade_cycle: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           failed: number
           processed: number
@@ -1087,7 +1115,10 @@ export type Database = {
         }[]
       }
       cleanup_old_opportunities: { Args: { p_hours?: number }; Returns: number }
-      cleanup_stale_opportunities: { Args: never; Returns: number }
+      cleanup_stale_opportunities: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       create_demo_paper_trades: {
         Args: { p_user_id: string }
         Returns: {
@@ -1103,7 +1134,7 @@ export type Database = {
         }[]
       }
       get_auto_trade_status: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_users: number
           completed_today: number
@@ -1115,7 +1146,7 @@ export type Database = {
       }
       get_cached: { Args: { key: string }; Returns: Json }
       get_futures_config: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           futures_enabled: boolean
           margin_type: string
@@ -1169,7 +1200,7 @@ export type Database = {
             }[]
           }
       get_public_admin_settings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           key: string
           value: string
@@ -1193,7 +1224,7 @@ export type Database = {
         Returns: string
       }
       process_pending_auto_trades: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           failed: number
           processed: number
@@ -1201,14 +1232,14 @@ export type Database = {
         }[]
       }
       queue_auto_trades_for_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           trades_queued: number
           users_processed: number
         }[]
       }
       queue_futures_auto_trades: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           trades_queued: number
           users_processed: number
@@ -1230,13 +1261,16 @@ export type Database = {
           trades_cancelled: number
         }[]
       }
-      run_all_auto_paper_trades: { Args: never; Returns: number }
+      run_all_auto_paper_trades: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       run_auto_paper_trades_for: {
         Args: { p_user_id: string }
         Returns: number
       }
       run_auto_trade_cycle: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           failed: number
           processed: number
@@ -1245,9 +1279,12 @@ export type Database = {
           users_processed: number
         }[]
       }
-      run_my_auto_paper_trades: { Args: never; Returns: number }
+      run_my_auto_paper_trades: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       run_my_auto_trade_cycle: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           failed: number
           processed: number
