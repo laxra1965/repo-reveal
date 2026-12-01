@@ -10,15 +10,21 @@ If you only need the project owned and billed under another Supabase account, tr
 
 After transfer, verify the Lovable connection and VPS configuration. Since the project reference is unchanged, Supabase URL and API keys do not change.
 
+In Lovable, an owner/admin may first need to link the new Supabase organization to the workspace. Then an editor can open **More -> Supabase -> Disconnect**, confirm, and connect the transferred project again. Disconnecting does not delete database data or change app code; reconnecting changes which Supabase project Lovable uses, it does not migrate data. See [Lovable's Supabase connection guide](https://docs.lovable.dev/integrations/supabase).
+
 ### B. Create a different Supabase project
 
 Choose this only when you need a new project reference/URL. If available on the source plan, use **Restore to a new project**. Supabase says this path carries database schema/data, Auth users/password hashes, and the encryption root key, while Storage objects/settings, Edge Functions, Auth provider settings/API keys, Realtime configuration, extensions, and other project settings need manual setup. See [Restore to a new project](https://supabase.com/docs/guides/platform/clone-project).
 
-If that managed restore is unavailable, the CLI backup/restore steps below copy database schema/data, **not a complete project**. Do not use this path if users must retain existing Auth accounts and IDs: Auth users/passwords are not copied by the logical dump, and public profile/settings rows may refer to old user IDs. Users and their associated data need a planned secure re-provisioning/mapping process. Never copy or edit Supabase-managed `auth` or `storage` tables directly.
+Another option for preserving Auth users is Lovable's full database `.backup` export: **More -> Database -> Manage -> Settings -> Export data**. This archive includes user accounts and password hashes, but not Storage files, Edge Function code, secrets, provider settings, or project API keys. Use PostgreSQL 16+ client tools with zstd support, inspect it with `pg_restore --list your-export.backup`, and follow the selective restore guidance. There is no safe universal `pg_restore` command because a new Supabase project already contains managed schemas and objects; test on a throwaway destination and do not add `--clean` casually. See [Lovable database backups](https://docs.lovable.dev/features/database-backups) and [external deployment guidance](https://docs.lovable.dev/tips-tricks/external-deployment-hosting#host-backend-and-data-on-a-managed-provider-supabase-example).
+
+If neither the managed restore nor the full `.backup` restore is available, the CLI backup/restore steps below copy application schema/data, **not a complete project**. The CLI export excludes the managed `auth` schema, so users/passwords are not copied by that path, and public profile/settings rows may refer to old user IDs. Do not use it as-is if users must retain accounts and IDs; plan secure re-provisioning and user-ID mapping first. Never copy or edit Supabase-managed `auth` or `storage` tables directly.
 
 ## Manual database backup and restore (advanced)
 
 Run these commands from a trusted computer with Docker, `psql`, and the Supabase CLI installed. Get each database connection string from that project's **Connect** panel. The following uses Bash; it prompts without echoing the connection strings, so they are not placed in command history. Keep the resulting files private and outside the repository: they contain production user and trading data.
+
+These commands produce a logical SQL export for application database objects, not a full-project archive and not an Auth-user migration. For a database-only backup that must retain Auth users, use one of the two restore methods above instead.
 
 ```bash
 umask 077
@@ -69,6 +75,7 @@ If the local migration history must also be preserved, export and restore `supab
    For a brand-new destination only, and only when such root-key-encrypted data exists, this streams the key directly between Supabase's Management API without printing it. Use a private terminal, a personal access token with the required access, and the actual destination reference; do not run this against a destination whose key must be retained:
 
    ```bash
+   set -o pipefail
    SOURCE_PROJECT_REF=zupbliefzhnohsoguwuk
    read -r -p 'Destination project reference: ' TARGET_PROJECT_REF
    read -r -s -p 'Supabase personal access token: ' SUPABASE_ACCESS_TOKEN; printf '\n'

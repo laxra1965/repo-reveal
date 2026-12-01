@@ -13,7 +13,7 @@ const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
 const ANON_KEY =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
 
-const supabase = createClient(SUPABASE_URL, ANON_KEY, {
+const supabase = createClient(SUPABASE_URL || 'http://localhost:54321', ANON_KEY || 'test-anon-key', {
   auth: { persistSession: false, autoRefreshToken: false },
 });
 
