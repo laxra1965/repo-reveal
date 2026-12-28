@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ArrowLeft, TrendingUp, TrendingDown, DollarSign, Percent, TestTube } from 'lucide-react';
 import { format } from 'date-fns';
+import { calculateTradeReturnPercent } from '@/lib/tradeProfit';
 
 interface TradeHistory {
   id: string;
@@ -237,6 +238,7 @@ const TradeHistory = () => {
                       <TableHead className="text-right">Start Amount</TableHead>
                       <TableHead className="text-right">Final Amount</TableHead>
                       <TableHead className="text-right">Actual Profit</TableHead>
+                      <TableHead className="text-right">Trade %</TableHead>
                       <TableHead>Progress</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -246,6 +248,7 @@ const TradeHistory = () => {
                         ? [trade.execution_details.exchange1, trade.execution_details.exchange2, trade.execution_details.exchange3].filter(Boolean)
                         : [];
                       const isPaperTrade = trade.execution_details?.queued_from === 'auto_trade' && exchanges.length === 0;
+                      const tradePercent = calculateTradeReturnPercent(trade.actual_profit, trade.start_amount);
                       
                       return (
                         <TableRow key={trade.id}>
@@ -295,6 +298,13 @@ const TradeHistory = () => {
                               : ''
                           }`}>
                             {trade.actual_profit ? `$${trade.actual_profit.toFixed(2)}` : '-'}
+                          </TableCell>
+                          <TableCell className={`text-right font-mono ${
+                            tradePercent == null
+                              ? 'text-muted-foreground'
+                              : tradePercent >= 0 ? 'text-green-500' : 'text-red-500'
+                          }`}>
+                            {tradePercent == null ? '-' : `${tradePercent >= 0 ? '+' : ''}${tradePercent.toFixed(2)}%`}
                           </TableCell>
                           <TableCell>
                             <span className="text-xs text-muted-foreground">

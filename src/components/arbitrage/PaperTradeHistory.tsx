@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { TrendingUp, TrendingDown, TestTube, RefreshCw, Percent } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { format } from 'date-fns';
+import { calculateTradeReturnPercent } from '@/lib/tradeProfit';
 
 interface PaperTrade {
   id: string;
@@ -86,8 +87,8 @@ export const PaperTradeHistory = () => {
     const totalSimulatedProfit = successful.reduce((sum, t) => sum + (t.actual_profit || 0), 0);
     
     const profitPercentages = successful
-      .filter(t => t.actual_profit != null && t.start_amount > 0)
-      .map(t => ((t.actual_profit || 0) / t.start_amount) * 100);
+      .map(t => calculateTradeReturnPercent(t.actual_profit, t.start_amount))
+      .filter((percent): percent is number => percent !== null);
     
     const avgProfitPercent = profitPercentages.length > 0 
       ? profitPercentages.reduce((a, b) => a + b, 0) / profitPercentages.length 
@@ -205,11 +206,14 @@ export const PaperTradeHistory = () => {
                   <TableHead className="text-right">Start</TableHead>
                   <TableHead className="text-right">Final</TableHead>
                   <TableHead className="text-right">P&L</TableHead>
+                  <TableHead className="text-right">Trade %</TableHead>
                   <TableHead>Progress</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {trades.map((trade) => (
+                {trades.map((trade) => {
+                  const tradePercent = calculateTradeReturnPercent(trade.actual_profit, trade.start_amount);
+                  return (
                   <TableRow key={trade.id}>
                     <TableCell className="whitespace-nowrap text-xs">
                       {format(new Date(trade.started_at), 'MMM dd, HH:mm')}
@@ -238,6 +242,13 @@ export const PaperTradeHistory = () => {
                         ? `${trade.actual_profit >= 0 ? '+' : ''}$${trade.actual_profit.toFixed(4)}`
                         : 'Pending'}
                     </TableCell>
+                    <TableCell className={`text-right font-mono text-xs ${
+                      tradePercent == null
+                        ? 'text-muted-foreground'
+                        : tradePercent >= 0 ? 'text-green-500' : 'text-red-500'
+                    }`}>
+                      {tradePercent == null ? '-' : `${tradePercent >= 0 ? '+' : ''}${tradePercent.toFixed(2)}%`}
+                    </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
                         <div className="w-16 h-1.5 bg-muted rounded-full overflow-hidden">
@@ -252,7 +263,8 @@ export const PaperTradeHistory = () => {
                       </div>
                     </TableCell>
                   </TableRow>
-                ))}
+                  );
+                })}
               </TableBody>
             </Table>
             {totalCount > PAGE_SIZE && (
